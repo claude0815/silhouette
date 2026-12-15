@@ -23,6 +23,10 @@ export const de = {
     lizenz: 'Lizenz: GPL-2.0-or-later',
     cutterTest: 'Machbarkeitstest Cutter',
     ueber: 'Über und Lizenzen',
+    impressum: 'Impressum',
+    datenschutz: 'Datenschutz',
+    umzugHinweis:
+      'Umzug: Diese App bekommt bald eine eigene Adresse. Was hier im Browser gespeichert ist, kommt nicht mit: eigene SVG-Entwürfe, Programme und Cutter-Voreinstellungen. Bitte vorher sichern (SVG speichern, Programmtext kopieren, Werte notieren) und eine installierte App danach unter der neuen Adresse neu installieren.',
     neueVersion: 'Eine neue Version der App ist bereit.',
     neuLaden: 'Jetzt neu laden',
     rechnet: 'rechnet …',
@@ -548,6 +552,8 @@ export const de = {
     beschreibung:
       'Diese Seite prüft, ob sich ein Silhouette-Cutter direkt aus dem Browser ansteuern lässt (WebUSB und Web Bluetooth).',
     zurApp: 'Zur App',
+    umzugHinweis:
+      'Umzug: Diese Seite bekommt bald eine eigene Adresse. Die Checkliste mit Häkchen und Notizen kommt nicht mit. Bitte vorher „Bericht herunterladen“.',
     ablauf: 'Ablauf und Materialliste für den Testtag',
 
     umgebung: 'Umgebung',

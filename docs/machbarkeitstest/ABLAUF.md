@@ -2,7 +2,7 @@
 
 Ziel: an einem Termin klären, ob und wie sich die Cutter der Schule direkt aus dem Browser ansteuern lassen, und die Werte sammeln, die Stufe 3 noch braucht. Geplante Dauer: etwa 2 Stunden für das erste Modell, danach etwa 30 Minuten je weiteres Modell.
 
-Testseite: <https://claude0815.github.io/silhouette/cutter-test.html> (die Checkliste dort speichert Häkchen und Notizen im Browser; am Ende als Bericht herunterladen).
+Testseite: `cutter-test.html` der App, verlinkt in der Fußzeile als „Machbarkeitstest Cutter“ (die Checkliste dort speichert Häkchen und Notizen im Browser; am Ende als Bericht herunterladen).
 
 ## Mitbringen
 

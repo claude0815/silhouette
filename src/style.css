@@ -188,3 +188,13 @@ pre.protokoll {
   font-size: 1rem;
   margin-bottom: 0.25rem;
 }
+
+/* Hinweis vor dem Umzug auf die eigene Subdomain (nur unter der alten github.io-Adresse) */
+.umzug-hinweis {
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.75rem;
+  color: #422006;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: 6px;
+}

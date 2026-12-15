@@ -7,7 +7,7 @@ Die vollständigen Anforderungen stehen in `docs/ANFORDERUNGEN.md`. Lies sie vor
 ## Feste Vorgaben
 
 - Reine statische Browser-App: kein Server, kein Tracking, keine externen Ressourcen zur Laufzeit.
-- Deployment auf GitHub Pages per GitHub Actions. Die Seite liegt unter einem Unterpfad (`/<repo-name>/`), also Vites `base` passend setzen.
+- Deployment auf GitHub Pages per GitHub Actions. Pfade bleiben relativ (`base: './'`), damit die App unter ihrer eigenen Subdomain und unter jeder anderen Adresse läuft. Service Worker und Manifest ebenso.
 - Keine Abhängigkeiten, die eigene HTTP-Header brauchen (SharedArrayBuffer, WASM-Threads).
 - Lizenz GPL-2.0-or-later. Fremdcode nur mit GPL-2.0-kompatibler Lizenz übernehmen und dabei die Copyright-Hinweise behalten. Lizenzen am Original prüfen, nicht am Wrapper-Paket.
 - Ziel-Browser: Chrome und Edge auf macOS und Windows. Fehlende Browser-Schnittstellen (WebUSB, Web Bluetooth) erkennen und verständlich erklären.
@@ -15,6 +15,30 @@ Die vollständigen Anforderungen stehen in `docs/ANFORDERUNGEN.md`. Lies sie vor
 - Die didaktischen Algorithmen (Schwellwert, Otsu, Marching Squares, Douglas-Peucker, Bézier-Glättung) selbst implementieren, lesbar und auf Deutsch kommentiert. Der Code ist auch Lernmaterial.
 - Das SVG-Dokument ist die gemeinsame Grundlage: Simulation, Export und Cutter lesen nur daraus.
 - Cutter-Zugriff nur über die gemeinsame Cutter-Schnittstelle (Simulation, WebUSB, Web Bluetooth). Die Übersetzung in GPGL-Befehle ist eine reine Funktion mit Tests.
+
+## Veröffentlichung, Impressum und Datenschutz
+
+Diese Seite läuft unter einer eigenen Subdomain von svscoding.de. Impressum und Datenschutzhinweis liegen zentral im
+Repo `startseite`. Bei jeder Änderung gilt:
+
+- Jede HTML-Seite hat im `<head>`: `<meta name="robots" content="noindex, nofollow">`
+- `robots.txt` im Wurzelordner der ausgelieferten Seite ist eine Kopie von `src/robots.txt` aus `startseite`:
+  Suchmaschinen dürfen abrufen (nur so sehen sie das `noindex`), KI-Trainings-Crawler sind ausgesperrt.
+  Nie `Disallow: /` für alle.
+- Pfade bleiben relativ, die Seite muss unter jeder Adresse laufen.
+- Links „Impressum“ (`https://svscoding.de/impressum/`) und „Datenschutz“ (`https://svscoding.de/datenschutz/`)
+  sind von jeder Ansicht aus in höchstens zwei Klicks erreichbar. Kein eigenes Impressum, keine eigene
+  Datenschutzseite.
+- Keine Anfragen an fremde Server zur Laufzeit: keine CDNs, keine Google Fonts, keine eingebetteten Videos, keine
+  Statistik, keine Cookies. Normale Links nach außen sind erlaubt.
+- Name, Anschrift und E-Mail-Adresse der verantwortlichen Person stehen nie im Repo, auch nicht in Commits, Issues,
+  Pull Requests, Testdaten oder Screenshots.
+- Die Adresse der Seite nicht in README, Repo-Beschreibung oder Website-Feld eintragen.
+- Speichert die App etwas Neues auf dem Gerät oder nutzt sie neu Kamera, USB, Bluetooth o. Ä., muss der Eintrag
+  `datenschutz` in `projekte.json` im Repo `startseite` angepasst werden.
+- Die Links stehen in den Fußzeilen von App (`src/app/App.tsx`) und Testseite (`src/cutter-test/CutterTest.tsx`),
+  Adressen in `src/umzug.ts`. Der Umzugshinweis dort erscheint nur unter der alten github.io-Adresse und kann
+  entfallen, sobald die Subdomain läuft.
 
 ## Reihenfolge
 
@@ -28,8 +52,8 @@ Die vollständigen Anforderungen stehen in `docs/ANFORDERUNGEN.md`. Lies sie vor
 - `npm test`: alle Tests einmal (Vitest), `npm run test:watch` im Beobachtungsmodus
 - `npm run test:e2e`: Browsertests (Playwright, `e2e/`) gegen den gebauten Stand; baut vorher. Lokal ist Chromium vorinstalliert, `@playwright/test` ist deshalb auf 1.63.0 festgelegt.
 - `npm run typecheck`: nur Typprüfung
-- `npm run build`: Typprüfung und Build nach `dist/` (mit `base: '/silhouette/'`)
-- `npm run preview`: gebauten Stand lokal ansehen (unter http://localhost:4173/silhouette/)
+- `npm run build`: Typprüfung und Build nach `dist/` (mit `base: './'`)
+- `npm run preview`: gebauten Stand lokal ansehen (unter http://localhost:4173/)
 
 ## Aufbau
 
