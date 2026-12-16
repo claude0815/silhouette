@@ -8,6 +8,7 @@ import { Schritt5, Schritt6, Schritt7, Schritt8 } from './schritte/VektorSchritt
 import { signal } from '@preact/signals';
 import { Ueber } from './Ueber';
 import { aktualisiere, neueVersion } from '../offline/registrieren';
+import { DATENSCHUTZ, IMPRESSUM, istAlteAdresse } from '../umzug';
 import { bereich, ergebnis, fehler, geladen, rechnet, schritt } from './zustand';
 
 /** Zeigt statt der Schritte die Seite „Über und Lizenzen“ */
@@ -104,6 +105,11 @@ export function App() {
       </header>
       {/* Die acht Schritte in einer eigenen Zeile: immer ganz sichtbar, ohne seitliches Scrollen */}
       {bereich.value === 'nachzeichnen' && !zeigeUeber.value && <Schrittleiste />}
+      {istAlteAdresse(location.hostname) && (
+        <p class="update-hinweis" role="note" data-testid="umzug-hinweis">
+          {tx.umzugHinweis}
+        </p>
+      )}
       {neueVersion.value && (
         <p class="update-hinweis" role="status" data-testid="update-hinweis">
           {tx.neueVersion} <button onClick={aktualisiere}>{tx.neuLaden}</button>
@@ -128,6 +134,14 @@ export function App() {
           }}
         >
           {tx.ueber}
+        </a>{' '}
+        ·{' '}
+        <a href={IMPRESSUM} target="_blank" rel="noopener">
+          {tx.impressum}
+        </a>{' '}
+        ·{' '}
+        <a href={DATENSCHUTZ} target="_blank" rel="noopener">
+          {tx.datenschutz}
         </a>
       </footer>
     </div>

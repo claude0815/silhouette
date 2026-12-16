@@ -14,14 +14,14 @@ export default defineConfig({
   timeout: 60_000,
   reporter: ci ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {
-    baseURL: 'http://localhost:4173/silhouette/',
+    baseURL: 'http://localhost:4173/',
     viewport: { width: 1366, height: 820 },
     trace: 'retain-on-failure',
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 820 } } }],
   webServer: {
     command: ci ? 'npm run preview -- --port 4173 --strictPort' : 'npm run build && npm run preview -- --port 4173 --strictPort',
-    url: 'http://localhost:4173/silhouette/',
+    url: 'http://localhost:4173/',
     reuseExistingServer: !ci,
     timeout: 180_000,
   },

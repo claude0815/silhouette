@@ -3,12 +3,10 @@ import { defineConfig } from 'vite';
 import preact from '@preact/preset-vite';
 import { offline } from './offline-plugin';
 
-// GitHub Pages liefert die Seite unter https://<nutzer>.github.io/silhouette/ aus.
-// Deshalb müssen alle Pfade im Build mit /silhouette/ beginnen.
-// Das gilt auch für "npm run preview", damit man den Build genau so sieht wie online.
-// Nur im Entwicklungsserver (npm run dev) bleibt der Pfad "/".
-export default defineConfig(({ command, isPreview }) => ({
-  base: command === 'serve' && !isPreview ? '/' : '/silhouette/',
+// Relative Pfade: Die App läuft unter ihrer eigenen Subdomain, unter der alten Adresse
+// https://<nutzer>.github.io/silhouette/ und lokal, ohne dass sich etwas ändern muss.
+export default defineConfig({
+  base: './',
   plugins: [preact(), offline()],
   build: {
     rollupOptions: {
@@ -26,4 +24,4 @@ export default defineConfig(({ command, isPreview }) => ({
     environment: 'node',
     include: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
   },
-}));
+});
